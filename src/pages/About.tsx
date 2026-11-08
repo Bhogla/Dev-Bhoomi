@@ -4,8 +4,10 @@ import { company, positioning, capabilities, turnover, trustStrip, services, tra
 import { PageHero } from "../components/PageHero";
 import { Section } from "../components/ui/Section";
 import { Reveal } from "../components/ui/Reveal";
-import { DirectorProfile } from "../components/sections/DirectorProfile";
+import { LeadershipSection } from "../components/sections/LeaderProfile";
+import { Recognition } from "../components/sections/Recognition";
 import { ConfirmNotice } from "../components/ui/ConfirmBadge";
+import { headerImages } from "../data/images";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { type as t, button } from "../lib/design";
 import { cn } from "../lib/utils";
@@ -21,6 +23,7 @@ export function About() {
       <PageHero
         title="About Dev Bhoomi Enterprises"
         subtitle={`${company.yearsOperating} years in solar, operating across ${company.coverage.replace("All ", "")} from Dehradun.`}
+        image={headerImages.about}
       />
 
       <main>
@@ -197,7 +200,9 @@ export function About() {
           </div>
         </Section>
 
-        <DirectorProfile />
+        <LeadershipSection />
+
+        <Recognition />
 
         <Section
           id="services"

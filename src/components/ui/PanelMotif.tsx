@@ -3,8 +3,9 @@ import { cn } from "../../lib/utils";
 /**
  * The logo's curved panel array — the one reusable graphic device.
  * Budgeted to three appearances sitewide: Process (cells filling on scroll),
- * Leadership (low-opacity outline behind the director portrait), and the
- * Footer (low-opacity outline). Do not use as background texture, bullet
+ * Leadership (low-opacity outline behind each leader's portrait — appears twice
+ * within that one section, mirrored horizontally for the second profile), and
+ * the Footer (low-opacity outline). Do not use as background texture, bullet
  * icon, or section divider.
  */
 export function PanelMotif({

@@ -16,6 +16,12 @@ export type GalleryImage = {
   srcSmall: string;
   alt: string;
   caption?: string;
+  /**
+   * CSS object-position value. Defaults to "center" when absent.
+   * Set to "center 35%" for 4:3 images in a 16:9 frame where heads are
+   * near the top.
+   */
+  objectPosition?: string;
 };
 
 export const galleryImages: readonly GalleryImage[] = [
@@ -36,6 +42,20 @@ export const galleryImages: readonly GalleryImage[] = [
     src: "/assets/gallery/team-3-1280.webp",
     srcSmall: "/assets/gallery/team-3-720.webp",
     alt: "The Dev Bhoomi Enterprises team on the steps of an ornate heritage building with carved arches.",
+  },
+  {
+    id: "exhibition-1",
+    src: "/assets/gallery/exhibition-1-1280.webp",
+    srcSmall: "/assets/gallery/exhibition-1-720.webp",
+    alt: "The Dev Bhoomi team at the company's exhibition stall with their awards.",
+    objectPosition: "center 35%",
+  },
+  {
+    id: "exhibition-2",
+    src: "/assets/gallery/exhibition-2-1280.webp",
+    srcSmall: "/assets/gallery/exhibition-2-720.webp",
+    alt: "Dev Bhoomi team members gathered around a table at their exhibition stall.",
+    objectPosition: "center 35%",
   },
 ] as const;
 

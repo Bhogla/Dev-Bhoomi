@@ -1,6 +1,7 @@
 import { PageHero } from "../components/PageHero";
 import { Contact as ContactSection } from "../components/sections/Contact";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { headerImages } from "../data/images";
 
 export function ContactPage() {
   usePageMeta(
@@ -13,6 +14,7 @@ export function ContactPage() {
       <PageHero
         title="Contact"
         subtitle="Book a free site survey, or ask about supply. We cover all of Uttarakhand."
+        image={headerImages.contact}
       />
       <main>
         <ContactSection />

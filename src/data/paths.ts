@@ -2,6 +2,10 @@
 // Everything downstream branches from this choice; keep the journeys separate.
 
 import type { Division } from "./products";
+import { subsidySlabs } from "./calculator";
+import { rupees } from "../lib/format";
+
+const _maxSubsidy = rupees(subsidySlabs.maxSubsidy.value);
 
 export interface PathCard {
   id: Division;
@@ -22,7 +26,7 @@ export const paths: PathCard[] = [
       "We survey the site, size the system, handle DISCOM approval and subsidy paperwork, and commission the plant.",
     bullets: [
       "Free site survey before any commitment",
-      "PM Surya Ghar subsidy paperwork handled",
+      `Up to ${_maxSubsidy} central subsidy — paperwork handled`,
       "Net metering and DISCOM liaison",
       "AMC after handover",
     ],

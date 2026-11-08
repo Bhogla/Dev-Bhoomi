@@ -1,6 +1,13 @@
 // Section 4 — four segments, four genuinely different concerns.
 // Not one template with a swapped icon and label.
 
+import { subsidySlabs } from "./calculator";
+import { rupees } from "../lib/format";
+import type { ImageAsset } from "./images";
+import { segmentImages } from "./images";
+
+const _maxSubsidy = rupees(subsidySlabs.maxSubsidy.value);
+
 export interface Segment {
   id: string;
   name: string;
@@ -10,6 +17,7 @@ export interface Segment {
   typicalRange: string;
   cta: string;
   href: string;
+  image: ImageAsset;
 }
 
 export const segments: Segment[] = [
@@ -19,13 +27,14 @@ export const segments: Segment[] = [
     concern: "Subsidy and payback",
     lede: "The question is almost always the same: what does it cost after subsidy, and when does it pay for itself?",
     points: [
-      { label: "PM Surya Ghar", detail: "Central subsidy on rooftop systems up to 3 kW, paid to the homeowner after commissioning." },
+      { label: "PM Surya Ghar", detail: `Up to ${_maxSubsidy} central subsidy on home rooftop systems — paid to the homeowner after commissioning.` },
       { label: "Net metering", detail: "Export surplus back to UPCL and offset it against your monthly bill." },
       { label: "Payback", detail: "Estimate yours with the calculator below before speaking to anyone." },
     ],
-    typicalRange: "1–5 kW rooftop",
+    typicalRange: "3–10 kW rooftop",
     cta: "Book a site survey",
     href: "/install",
+    image: segmentImages.residential,
   },
   {
     id: "commercial",
@@ -40,6 +49,7 @@ export const segments: Segment[] = [
     typicalRange: "10–100 kW rooftop",
     cta: "Book a site survey",
     href: "/install",
+    image: segmentImages.commercial,
   },
   {
     id: "industrial",
@@ -54,6 +64,7 @@ export const segments: Segment[] = [
     typicalRange: "100 kW and above",
     cta: "Book a site survey",
     href: "/install",
+    image: segmentImages.industrial,
   },
   {
     id: "agricultural",
@@ -68,5 +79,6 @@ export const segments: Segment[] = [
     typicalRange: "Pump sets and perimeter runs",
     cta: "Request a quote",
     href: "/install",
+    image: segmentImages.agricultural,
   },
 ];

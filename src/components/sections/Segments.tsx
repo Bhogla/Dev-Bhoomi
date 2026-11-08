@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Link } from "react-router";
 import { segments } from "../../data/segments";
 import { Section } from "../ui/Section";
 import { Reveal } from "../ui/Reveal";
+import { ResponsiveImage } from "../ui/ResponsiveImage";
 import { cn } from "../../lib/utils";
 import { type as t, button } from "../../lib/design";
 
@@ -56,17 +57,18 @@ export function Segments() {
         </div>
       </Reveal>
 
-      <motion.div
-        key={current.id}
+      <div
         id={`segment-panel-${current.id}`}
         role="tabpanel"
         aria-labelledby={`segment-tab-${current.id}`}
-        initial={reduce ? false : { opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         className="mt-10 grid gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-16"
       >
-        <div>
+        <motion.div
+          key={current.id}
+          initial={reduce ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        >
           <p className={t.eyebrow}>
             {current.concern}
           </p>
@@ -76,9 +78,55 @@ export function Segments() {
           <p className="tnum mt-6 inline-flex rounded-full border border-[var(--hairline)] bg-surface-raised px-4 py-2 font-sans text-[12px] font-medium text-ink-muted">
             Typical: {current.typicalRange}
           </p>
-        </div>
 
-        <div>
+          {/* 16:9 crossfading segment image — below the lede on mobile,
+              stacked inside the left column */}
+          <div className="relative mt-8 aspect-video overflow-hidden rounded-[24px] md:hidden">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.id}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: reduce ? 0 : 0.3 }}
+                className="absolute inset-0"
+              >
+                <ResponsiveImage
+                  {...current.image}
+                  sizes="100vw"
+                  className="h-full w-full object-cover"
+                />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </motion.div>
+
+        <motion.div
+          key={current.id + "-right"}
+          initial={reduce ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
+        >
+          {/* 16:9 image on md+ — top of the right column */}
+          <div className="relative mb-8 hidden aspect-video overflow-hidden rounded-[24px] md:block">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.id}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: reduce ? 0 : 0.3 }}
+                className="absolute inset-0"
+              >
+                <ResponsiveImage
+                  {...current.image}
+                  sizes="(min-width:768px) 55vw, 100vw"
+                  className="h-full w-full object-cover"
+                />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
           <dl className="flex flex-col">
             {current.points.map((p, i) => (
               <div
@@ -98,8 +146,8 @@ export function Segments() {
             {current.cta}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
     </Section>
   );
 }

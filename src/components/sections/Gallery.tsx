@@ -149,6 +149,7 @@ export function Gallery() {
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={0.18}
               onDragEnd={onDragEnd}
+              style={{ objectPosition: current.objectPosition ?? "center" }}
               className="absolute inset-0 h-full w-full cursor-grab object-cover active:cursor-grabbing"
             />
           </AnimatePresence>

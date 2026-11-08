@@ -9,9 +9,10 @@ const EDGE_MASK =
 // The track scrolls by exactly -50%, so it must hold two identical halves, and
 // each half must be wider than the widest viewport (1400px container) or a gap
 // slides into view before the loop restarts. Each card is a 176px slot (w-44)
-// plus a 16px right margin (mr-4) = 192px, so five cards = 960px per set. Each
-// half carries two sets (1,920px) — four sets in total, and 1,920 > 1,400.
-const SETS_PER_HALF = 2;
+// plus a 16px right margin (mr-4) = 192px. With 8 logos one set = 1,536px per
+// half — wider than the 1,400px container, so SETS_PER_HALF = 1 is enough.
+// Speed preserved at 48 px/s: old 1,920px @ 40s → new 1,536px @ 32s (tokens.css).
+const SETS_PER_HALF = 1;
 
 export function MarqueeScroller() {
   const half = Array.from({ length: SETS_PER_HALF }, () => marqueeLogos).flat();

@@ -4,6 +4,7 @@ import { products, productCta, divisions } from "../data/products";
 import { PageHero } from "../components/PageHero";
 import { Section } from "../components/ui/Section";
 import { Reveal } from "../components/ui/Reveal";
+import { ResponsiveImage } from "../components/ui/ResponsiveImage";
 import { ConfirmNotice } from "../components/ui/ConfirmBadge";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { NotFound } from "./NotFound";
@@ -78,6 +79,16 @@ export function ProductDetail() {
             </Reveal>
 
             <Reveal delay={0.08}>
+              <div className="flex flex-col gap-6">
+              {product.image && (
+                <div className="relative aspect-[3/2] overflow-hidden rounded-[24px]">
+                  <ResponsiveImage
+                    {...product.image}
+                    sizes="(min-width:1024px) 40vw, 100vw"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              )}
               <aside className="rounded-[32px] border border-slate-200/60 bg-surface-raised shadow-[0_24px_60px_-24px_rgba(10,27,51,0.06)] p-7 md:p-8">
                 <dl className="flex flex-col gap-4">
                   <div className="flex items-center justify-between gap-4">
@@ -106,6 +117,7 @@ export function ProductDetail() {
                   This page carries no manufacturer claims.
                 </ConfirmNotice>
               </aside>
+              </div>
             </Reveal>
           </div>
 

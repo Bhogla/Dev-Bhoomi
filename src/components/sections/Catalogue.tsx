@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { products, productCta, divisions } from "../../data/products";
 import { Section } from "../ui/Section";
 import { Reveal } from "../ui/Reveal";
+import { ResponsiveImage } from "../ui/ResponsiveImage";
 import { cn } from "../../lib/utils";
 import { type as t, button } from "../../lib/design";
 
@@ -59,7 +60,27 @@ export function Catalogue() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((p, i) => (
           <Reveal key={p.slug} delay={Math.min(i * 0.04, 0.24)}>
-            <article className="flex h-full flex-col rounded-[24px] border border-slate-200/60 bg-surface-raised shadow-[0_12px_32px_-16px_rgba(10,27,51,0.05)] p-6 transition-colors hover:border-panel-blue/40">
+            <article className="group flex h-full flex-col rounded-[24px] border border-slate-200/60 bg-surface-raised shadow-[0_12px_32px_-16px_rgba(10,27,51,0.05)] overflow-hidden transition-colors hover:border-panel-blue/40">
+
+              {/* Product image — aspect-[3/2]. Scales subtly on hover.
+                  Thermal has no image yet; a neutral placeholder panel is shown. */}
+              <div className="relative aspect-[3/2] overflow-hidden bg-slate-100">
+                {p.image ? (
+                  <ResponsiveImage
+                    {...p.image}
+                    sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transform-none"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center">
+                    <span className="font-sans text-[11px] uppercase tracking-widest text-ink-muted/50">
+                      Image coming soon
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex flex-1 flex-col p-6">
               <p className={t.eyebrow}>
                 {p.category}
               </p>
@@ -102,6 +123,7 @@ export function Catalogue() {
                   {productCta(p)}
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
+              </div>
               </div>
             </article>
           </Reveal>
