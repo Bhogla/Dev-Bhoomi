@@ -14,7 +14,8 @@ Paths below are relative to `public/assets/`. In code, reference them as
 | **AI-generated** (generic illustration) | `images/segments/`, `images/products/`, `images/headers/` | Generic illustration only. **Never** use on the Projects page, never caption as a Dev Bhoomi installation, never imply a location or a customer. Alt text describes the scene generically. |
 | **Real** (client photos) | `images/awards/`, `gallery/exhibition-*` | Real Dev Bhoomi material. OK to caption with names, events and dates listed below. |
 
-Originals were not modified. AI originals: `~/Desktop/new /`. Award originals: `~/Desktop/awards/`.
+AI originals: `~/Desktop/new /`. Award originals: `~/Desktop/awards/`.
+Source originals (Director portraits, project gallery JPEGs, office photo) moved to `../devbhoomi-asset-originals/` — a sibling of the project folder, never built or deployed.
 
 ---
 
@@ -43,18 +44,21 @@ Keys match `src/data/products.ts` slugs where they exist — check and map.
 | `solar-fencing` | 1200×800, 191 KB | 600×400, 53 KB | Solar fencing | Solar-powered electric fence around farmland |
 | `accessories` | 1200×800, 71 KB | 600×400, 26 KB | Installation accessories | Solar cables, connectors, junction box, clamps and lightning arrestor |
 
-**Missing — not generated yet:**
-- **Solar water pumps** card → temporarily reuse `images/segments/agricultural` (shows a solar pump in use).
-- **Solar thermal** card → no image yet. Keep the card image-less with a neutral placeholder panel (no broken image), or reuse `water-heaters` until a proper FPC image is made.
+**Previously missing, now added:**
+- **Solar water pumps** card → reuses `images/segments/agricultural` (shows a solar pump in use).
+- **Solar thermal** card → `images/products/solar-thermal-lg/sm.webp` (see Section 6).
 
-## 3. Page header images (AI) — `images/headers/` · 3:2
+## 3. Page header images (AI) — `images/headers/` · 3:1
 
-Use: right half of the interior page headers (PageHero).
+Use: right half of the interior page headers (PageHero). All four pages use `*-wide-lg/sm.webp`.
+The old 3:2 `install-lg/sm` and `products-lg/sm` files have been deleted (see Section 6 below).
 
 | File | lg | sm | Page | Alt text |
 |---|---|---|---|---|
-| `install` | 1536×1024, 180 KB | 800×533, 65 KB | /install | Two technicians in safety harnesses installing solar panels on a rooftop |
-| `products` | 1412×941, 180 KB | 800×533, 77 KB | /products | Warehouse aisle stocked with solar panels, inverters and cable |
+| `about-wide` | 1800×600, 147 KB | 900×300, 46 KB | /about | Solar panels on rooftops across a hill town in the Doon Valley at golden hour |
+| `contact-wide` | 1800×600, 107 KB | 900×300, 39 KB | /contact | Solar engineer measuring a rooftop with a tape and tablet during a site survey |
+| `install-wide` | 1536×512, 102 KB | 900×300, 47 KB | /install | Two technicians in safety harnesses installing solar panels on a rooftop |
+| `products-wide` | 1672×557, 134 KB | 900×300, 53 KB | /products | Warehouse aisle stocked with solar panels, inverters and cable |
 
 ## 4. Awards (REAL) — `images/awards/` · portrait
 
@@ -74,7 +78,7 @@ Not used: outdoor portrait of Mr. Negi (not an award); duplicate photos (4 exact
 
 Use: add to the Home team gallery after the existing 3 photos.
 
-| File | lg | sm | Alt text |
+| File | lg (`-lg.webp`, 1280w) | sm (`-sm.webp`, 720w) | Alt text |
 |---|---|---|---|
 | `exhibition-1` | 1280×960, 159 KB | 720×540, 68 KB | The Dev Bhoomi team at the company's exhibition stall with their awards |
 | `exhibition-2` | 1280×960, 151 KB | 720×540, 67 KB | Dev Bhoomi team members gathered around a table at their exhibition stall |
@@ -88,7 +92,7 @@ Note: these are 4:3; the gallery frame is 16:9 on desktop — `object-cover` wil
 ### Page headers — `images/headers/*-wide` · **3:1** (all four identical shape)
 The interior page header shows its photo in a wide, short strip (~3:1). The original 3:2 header files
 get heavily cropped there, so every header now has a purpose-cropped 3:1 version. **Use the `-wide`
-files for ALL page headers**; the old `install-lg/sm` and `products-lg/sm` (3:2) are kept but no longer used.
+files for ALL page headers**. The old `install-lg/sm` and `products-lg/sm` (3:2) have been deleted.
 
 | File | lg | sm | Page | Source | Alt text |
 |---|---|---|---|---|---|
