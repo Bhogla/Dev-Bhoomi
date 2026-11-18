@@ -36,12 +36,12 @@ export const leaders: readonly Leader[] = [
     id: "dharmendra-negi",
     honorific: "Mr.",
     name: "Dharmendra Singh Negi",
-    role: "Director",
+    role: "Managing Director",
     company: "Dev Bhoomi Enterprises",
     image: {
       src: "/assets/leadership/dharmendra-negi-800.webp",
       srcSmall: "/assets/leadership/dharmendra-negi-480.webp",
-      alt: "Mr. Dharmendra Singh Negi, Director of Dev Bhoomi Enterprises",
+      alt: "Mr. Dharmendra Singh Negi, Managing Director of Dev Bhoomi Enterprises",
     },
     bio: [
       "Dharmendra Singh Negi is the driving force behind Dev Bhoomi Enterprises, bringing a decade of hands-on experience in solar energy across Uttarakhand. Under his leadership the company has grown from rooftop installations into a full solar business — designing and commissioning rooftop and ground-mounted plants for homes, businesses and industry, while supplying multi-brand panels, inverters and balance-of-system to installers and contractors.",
@@ -56,15 +56,15 @@ export const leaders: readonly Leader[] = [
     id: "nirmala-negi",
     honorific: "Mrs.",
     name: "Nirmala Negi",
-    role: "Proprietor",
+    role: "Director",
     company: "Dev Bhoomi Enterprises",
     image: {
       src: "/assets/leadership/nirmala-negi-800.webp",
       srcSmall: "/assets/leadership/nirmala-negi-480.webp",
-      alt: "Mrs. Nirmala Negi, Proprietor of Dev Bhoomi Enterprises",
+      alt: "Mrs. Nirmala Negi, Director of Dev Bhoomi Enterprises",
     },
     bio: [
-      `Nirmala Negi is the proprietor of Dev Bhoomi Enterprises and the steady hand behind its day-to-day business. Over the past ${company.yearsOperating} years she has helped build the company from its base in Dehradun into a solar installer and multi-brand supplier serving homes, businesses and farms across Uttarakhand.`,
+      `Nirmala Negi is a Director of Dev Bhoomi Enterprises and the steady hand behind its day-to-day business. Over the past ${company.yearsOperating} years she has helped build the company from its base in Dehradun into a solar installer and multi-brand supplier serving homes, businesses and farms across Uttarakhand.`,
       "She leads with a simple belief — that clean energy should be dependable and fairly priced. Her focus on transparent dealings, careful procurement and responsive after-sales support has earned the trust of customers and trade partners alike, and continues to shape how the company works every day.",
     ],
     remit: "Business operations & customer relationships",
@@ -79,7 +79,7 @@ export function leaderFact(leader: Leader): string {
   if (leader.factLine === "performance") {
     return `${company.yearsOperating} years in solar · ₹${latest.crore} Cr turnover FY ${latest.fy} · ${company.coverage}`;
   }
-  return `Proprietor · GSTIN ${company.gstin} · ${company.address.city}, Uttarakhand`;
+  return `Director · GSTIN ${company.gstin} · ${company.address.city}, Uttarakhand`;
 }
 
 // Legacy re-exports so any other consumer of `director` / `directorFact`
